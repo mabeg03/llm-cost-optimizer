@@ -98,12 +98,12 @@ export default function WorkloadEditor() {
           </p>
         </div>
         <p className="bill" aria-live="polite">
-          <span className="bill-label">List price this month</span>
-          <span className="bill-figure">{formatUsd(quote?.totalUsd ?? null)}</span>
+          <span className="bill-label">After the levers</span>
+          <span className="bill-figure">{formatUsd(quote?.optimizedUsd ?? null)}</span>
           <span className="bill-note">
-            {quote
-              ? `${quote.pricedCount} of ${quote.lineCount} rows priced. No savings applied yet.`
-              : "Pricing the rows you finish."}
+            {quote?.totalUsd != null
+              ? `Today ${formatUsd(quote.totalUsd)} · ${formatUsd(quote.annualSavingsUsd)} / year · ${quote.pricedCount} of ${quote.lineCount} rows`
+              : "Finish a row to see today’s bill and the cut."}
           </span>
         </p>
       </div>
@@ -278,6 +278,30 @@ export default function WorkloadEditor() {
                       <li key={problem}>{problem}</li>
                     ))}
                   </ul>
+                ) : null}
+
+                {rowQuote?.reason ? (
+                  <div className="lever-note">
+                    <p>{rowQuote.reason}</p>
+                    <ul>
+                      {(rowQuote.levers || [])
+                        .filter((item) => item.savingsUsd > 0)
+                        .map((item) => (
+                          <li key={item.id}>
+                            {item.label}: {formatUsd(item.savingsUsd)}. {item.detail}
+                          </li>
+                        ))}
+                    </ul>
+                    {rowQuote.options?.length ? (
+                      <p className="options">
+                        Cheapest three that meet the bar:{" "}
+                        {rowQuote.options
+                          .map((option) => `${option.name} (${option.tier}, ${formatUsd(option.listUsd)})`)
+                          .join("; ")}
+                        .
+                      </p>
+                    ) : null}
+                  </div>
                 ) : null}
 
                 <div className="row-actions">

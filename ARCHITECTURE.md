@@ -24,7 +24,7 @@ flowchart LR
 3. Node validates that JSON against the same fields the form already edits. Anything inferred is flagged.
 4. The person fixes the rows. Nothing is priced before that confirmation.
 5. If the call times out, returns junk, or the daily cap is spent, the page says so and leaves the manual form as it is.
-6. `list-price.js`, then the day-2 lever code, turns those rows into a report. No model call in that path.
+6. `list-price.js` prices the current model. `engine.js` then applies levers in a fixed order: cheaper model, cache on the model you keep, batch on the share that can wait, easy-share routing, and a flat 20% on the remainder. No model call in that path. Cache savings are not also computed for a model the downgrade just abandoned.
 
 ## Why this stack
 

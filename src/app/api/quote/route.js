@@ -1,4 +1,4 @@
-import { priceDraft } from "../../../lib/list-price.js";
+import { optimizeDraft } from "../../../lib/engine.js";
 
 const MAX_LINES = 12;
 
@@ -21,20 +21,35 @@ export async function POST(request) {
     );
   }
 
-  const quote = priceDraft(body.lines);
+  const quote = optimizeDraft(body.lines);
 
   return Response.json({
-    kind: "list-price",
-    note: "List price of the models you picked. Caching, batch, cheaper models, and Meterline's discount are not in this number.",
+    kind: "optimized",
+    note: "List price first. Then a cheaper model, cache, batch, and an easy-share route, in that order. Meterline's 20% comes off whatever is left.",
+    leverOrder: quote.leverOrder,
     pricedCount: quote.pricedCount,
     lineCount: quote.lineCount,
     totalUsd: quote.totalUsd,
+    optimizedUsd: quote.optimizedUsd,
+    annualSavingsUsd: quote.annualSavingsUsd,
     rows: quote.rows.map((row) => ({
       id: row.id,
       modelName: row.modelName,
       providerName: row.providerName,
-      usd: row.priced ? row.priced.usd : null,
-      steppedUp: row.priced ? row.priced.steppedUp : false,
+      usd: row.usd,
+      steppedUp: row.steppedUp || false,
+      optimizedUsd: row.optimizedUsd,
+      annualSavingsUsd: row.annualSavingsUsd,
+      recommendedName: row.recommendedName || null,
+      recommendedTier: row.recommendedTier || null,
+      reason: row.reason || null,
+      levers: (row.levers || []).map((item) => ({
+        id: item.id,
+        label: item.label,
+        savingsUsd: item.savingsUsd,
+        detail: item.detail,
+      })),
+      options: row.options || [],
     })),
   });
 }

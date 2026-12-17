@@ -296,6 +296,32 @@ small {
   color: var(--moss);
 }
 
+.lever-note {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.lever-note p {
+  margin: 0;
+}
+
+.lever-note ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.lever-note li + li {
+  margin-top: 0.25rem;
+}
+
+.options {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .row-actions {
   display: flex;
   justify-content: flex-end;

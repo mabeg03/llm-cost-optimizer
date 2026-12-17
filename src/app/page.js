@@ -11,11 +11,12 @@ export default function HomePage() {
       <main>
         <section className="intro">
           <p className="kicker">For people who inherited an LLM invoice</p>
-          <h1>See the list price of the stack you already run.</h1>
+          <h1>See what this stack should cost.</h1>
           <p>
             Most teams pick a frontier model once and then send classification, tagging, and
-            night jobs through it too. Stackfare starts by pricing that habit in dollars. Cheaper
-            models, prompt caching, and batch pricing come after the numbers are honest.
+            night jobs through it too. Stackfare prices that habit, then applies a cheaper model,
+            cache, batch, and a small easy-share route. The 20% at the end is Meterline’s
+            committed-use assumption, taken off whatever is left.
           </p>
         </section>
         <WorkloadEditor />
@@ -24,8 +25,8 @@ export default function HomePage() {
       <footer>
         <p>
           No account on this page. Email comes later, and only after a savings report exists.
-          Plain-English intake (the LLM step) is not wired up yet — the manual rows are the whole
-          product today.
+          Plain-English intake (the LLM step) is not wired up yet. The numbers under each row
+          are deterministic. A model did not invent them.
         </p>
       </footer>
     </>

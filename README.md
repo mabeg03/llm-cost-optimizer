@@ -1,6 +1,6 @@
 # Stackfare
 
-Stackfare is a free worksheet for an engineer who already pays for LLM APIs and wants the list price of that workload before anyone talks about "optimisation." It is the first slice of a Meterline lead-gen tool: several workload rows, current models from six hosts, and a monthly list-price total. Savings levers are not in this build yet.
+Stackfare is a free worksheet for an engineer who already pays for LLM APIs and wants to know what that workload costs, then what it would cost after a cheaper model, cache, batch, and a small easy-share route. Meterline's 20% committed-use discount is applied last, on the bill that is left.
 
 The person using it is a founding engineer or the developer who owns the API key, not a finance team.
 
@@ -11,10 +11,10 @@ The brief is six days. This repo is planned as five working days.
 | Day | Date | What lands |
 | --- | --- | --- |
 | 1 | 2026-12-15 | Name, JavaScript/Next.js app, model catalog, workload form, browser draft, list-price quote API |
-| 2 | next | Cost engine: downgrade, cache, batch, routing, 20% committed discount, without double-counting. Tests. `MODEL_TIERS.md` |
-| 3 | next | Plain-English intake through a server route, schema check, fallback to this form, spend cap. `PROMPTS.md` |
-| 4 | next | Results page, lever chart, public report URL, Open Graph image |
-| 5 | next | Email capture, storage, transactional mail, GitHub Actions, Lighthouse, deploy on Vercel, the writing deliverables that need a real product |
+| 2 | 2026-12-16 | Day off |
+| 3 | 2026-12-17 | Cost engine, tier table, engine tests |
+| 4 | next | Plain-English intake through a server route, schema check, fallback to this form, spend cap. `PROMPTS.md` |
+| 5 | next | Results page, lever chart, public report URL, Open Graph image, then leads, CI, and deploy |
 
 Customer conversations in `CUSTOMER_CONVERSATIONS.md` have to be real. They are not part of day 1 and they will not be invented.
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). `npm test` runs the list-price checks. `npm run lint` runs ESLint.
+Open [http://localhost:3000](http://localhost:3000). `npm test` runs the list-price and cost-engine checks. `npm run lint` runs ESLint.
 
 No environment variables yet. The LLM key, database, and email provider show up on days 3 and 5, and they stay on the server.
 
@@ -35,7 +35,7 @@ Deploy target is Vercel (`next build`, then the Vercel project pointed at this r
 
 1. **JavaScript, not TypeScript.** The allowed stack for this submission is CSS, HTML, Git, LLMOps, Next.js, Node.js, React, REST, and Vercel. TypeScript is not on that list. The brief prefers TypeScript; this is the reason it isn't here. Shapes are checked in the quote handler and in `lineProblems` instead of by a compiler.
 2. **Plain CSS, not Tailwind.** Same constraint. The worksheet is one global stylesheet.
-3. **List price is its own endpoint.** `POST /api/quote` prices the current models only. Later levers will not be folded into this response, so a half-finished engine can't quietly shrink the "what you pay today" number.
+3. **Today's bill and the optimised bill are separate fields.** `POST /api/quote` still returns the list price of the models you picked (`totalUsd`). Lever savings live on `optimizedUsd` and on each lever. A half-applied discount cannot quietly shrink "what you pay today".
 4. **Missing prices stay null.** Gemini 4 batch rates and Mistral cache on the smaller models were not copied, because the pages I had in front of me didn't show a figure I trusted. The engine will treat null as "this lever does not apply," not as zero discount.
 5. **DeepSeek has two current text models in the catalog.** The brief asks for three rungs per provider. Inventing a mid-tier SKU would be worse than leaving the gap visible.
 
