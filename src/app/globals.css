@@ -336,6 +336,167 @@ small {
   color: var(--warn);
 }
 
+.intake {
+  margin-bottom: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+}
+
+.intake h2,
+.report h2,
+.job h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.intake h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.55rem;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  border: 1px solid #cfc5b4;
+  border-radius: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  resize: vertical;
+  background: white;
+  color: var(--ink);
+}
+
+.review {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.7rem;
+  background: #f4ead7;
+}
+
+.review p {
+  margin: 0 0 0.6rem;
+}
+
+.guessed em {
+  margin-left: 0.35rem;
+  color: var(--rust);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.guessed input,
+.guessed select {
+  border-color: #c98462;
+  background: #fff8f3;
+}
+
+.report-link {
+  margin: 1rem 0 0;
+}
+
+.report {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.report h1 {
+  max-width: 16ch;
+}
+
+.headlines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.headlines p {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: #241c17;
+  color: #f6f1e8;
+}
+
+.headlines span {
+  display: block;
+  color: #d8c7b6;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.headlines strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 560;
+}
+
+.callout {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0.85rem;
+  background: #f4ead7;
+}
+
+.callout.meterline {
+  background: #241c17;
+  color: #f6f1e8;
+}
+
+.callout h2 {
+  margin: 0 0 0.35rem;
+}
+
+.callout p {
+  margin: 0;
+}
+
+.bars {
+  list-style: none;
+  margin: 0.8rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 10rem 1fr 5.5rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.bar {
+  display: block;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--rust);
+}
+
+.job {
+  margin-top: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.job h3 {
+  margin: 0 0 0.3rem;
+}
+
+.job p {
+  margin: 0.25rem 0;
+}
+
 footer {
   max-width: 68rem;
   margin: 0 auto;
@@ -350,7 +511,9 @@ footer p {
 @media (max-width: 800px) {
   .top,
   .sheet-head,
-  .grid {
+  .grid,
+  .headlines,
+  .bars li {
     display: flex;
     flex-direction: column;
   }

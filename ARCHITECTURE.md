@@ -20,7 +20,7 @@ flowchart LR
 ## Data flow, once intake exists
 
 1. Someone pastes a sentence about their workload.
-2. A route handler calls one model with the prompt in `PROMPTS.md` and asks for JSON.
+2. `POST /api/intake` calls one model with the prompt in `PROMPTS.md` and asks for JSON. The route caps the description at 2,000 characters, allows 8 tries per IP per hour, times out at 12 seconds, and stops the process once estimated spend reaches $5 for the UTC day.
 3. Node validates that JSON against the same fields the form already edits. Anything inferred is flagged.
 4. The person fixes the rows. Nothing is priced before that confirmation.
 5. If the call times out, returns junk, or the daily cap is spent, the page says so and leaves the manual form as it is.

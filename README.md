@@ -13,8 +13,8 @@ The brief is six days. This repo is planned as five working days.
 | 1 | 2026-12-15 | Name, JavaScript/Next.js app, model catalog, workload form, browser draft, list-price quote API |
 | 2 | 2026-12-16 | Day off |
 | 3 | 2026-12-17 | Cost engine, tier table, engine tests |
-| 4 | next | Plain-English intake through a server route, schema check, fallback to this form, spend cap. `PROMPTS.md` |
-| 5 | next | Results page, lever chart, public report URL, Open Graph image, then leads, CI, and deploy |
+| 4 | 2026-12-18 | Day off |
+| 5 | 2026-12-19 | Intake, results page, share link, and Open Graph image. Leads, CI, and deploy are still open |
 
 Customer conversations in `CUSTOMER_CONVERSATIONS.md` have to be real. They are not part of day 1 and they will not be invented.
 
@@ -27,7 +27,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). `npm test` runs the list-price and cost-engine checks. `npm run lint` runs ESLint.
 
-No environment variables yet. The LLM key, database, and email provider show up on days 3 and 5, and they stay on the server.
+`OPENAI_API_KEY` is required only for plain-English intake. Put it in `.env.local`, never in the client bundle. Without it, the manual form still prices the workload. See `.env.example`. The database and email provider are not connected yet.
 
 Deploy target is Vercel (`next build`, then the Vercel project pointed at this repo). Not deployed on day 1.
 

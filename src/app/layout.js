@@ -17,7 +17,7 @@ const display = Newsreader({
 export const metadata = {
   title: "Stackfare — what your LLM bill is actually buying",
   description:
-    "Describe the models you already pay for. Stackfare prices the workload at list rate, then (soon) shows which cheaper path still does the job.",
+    "Describe the models you already pay for. Stackfare prices the workload, then shows which cheaper path still does the job.",
 };
 
 export default function RootLayout({ children }) {

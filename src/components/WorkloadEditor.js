@@ -15,6 +15,8 @@ import {
   subscribeDraft,
 } from "../lib/draft.js";
 import { formatUsd } from "../lib/list-price.js";
+import { encodeReport } from "../lib/report-id.js";
+import Link from "next/link";
 
 const RUNG_LABEL = {
   flagship: "flagship",
@@ -51,6 +53,7 @@ export default function WorkloadEditor() {
   }, []);
 
   useEffect(() => {
+    if (draft.review) return undefined;
     const handle = setTimeout(() => {
       fetch("/api/quote", {
         method: "POST",
@@ -73,6 +76,7 @@ export default function WorkloadEditor() {
   function updateLine(id, patch) {
     saveDraft({
       version: 1,
+      review: draft.review,
       lines: draft.lines.map((line) => (line.id === id ? { ...line, ...patch } : line)),
     });
   }
@@ -81,11 +85,13 @@ export default function WorkloadEditor() {
     if (draft.lines.length === 1) return;
     saveDraft({
       version: 1,
+      review: draft.review,
       lines: draft.lines.filter((line) => line.id !== id),
     });
   }
 
-  const quoteById = new Map((quote?.rows || []).map((row) => [row.id, row]));
+  const shownQuote = draft.review ? null : quote;
+  const quoteById = new Map((shownQuote?.rows || []).map((row) => [row.id, row]));
 
   return (
     <section className="sheet" aria-labelledby="workload-heading">
@@ -98,12 +104,14 @@ export default function WorkloadEditor() {
           </p>
         </div>
         <p className="bill" aria-live="polite">
-          <span className="bill-label">After the levers</span>
-          <span className="bill-figure">{formatUsd(quote?.optimizedUsd ?? null)}</span>
+          <span className="bill-label">{draft.review ? "Not priced yet" : "After the levers"}</span>
+          <span className="bill-figure">{draft.review ? "—" : formatUsd(shownQuote?.optimizedUsd ?? null)}</span>
           <span className="bill-note">
-            {quote?.totalUsd != null
-              ? `Today ${formatUsd(quote.totalUsd)} · ${formatUsd(quote.annualSavingsUsd)} / year · ${quote.pricedCount} of ${quote.lineCount} rows`
-              : "Finish a row to see today’s bill and the cut."}
+            {draft.review
+              ? "Check the guessed fields first. The bill waits until you confirm."
+              : shownQuote?.totalUsd != null
+                ? `Today ${formatUsd(shownQuote.totalUsd)} · ${formatUsd(shownQuote.annualSavingsUsd)} / year · ${shownQuote.pricedCount} of ${shownQuote.lineCount} rows`
+                : "Finish a row to see today’s bill and the cut."}
           </span>
         </p>
       </div>
@@ -119,11 +127,27 @@ export default function WorkloadEditor() {
         <p className="checked">Loading the model list…</p>
       )}
 
+      {draft.review ? (
+        <div className="review">
+          <p>
+            These rows came from your description. Anything marked guessed was not stated, so
+            fix it before you trust the bill.
+          </p>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => saveDraft({ version: 1, review: false, lines: draft.lines })}
+          >
+            These rows look right
+          </button>
+        </div>
+      ) : null}
+
       <div className="toolbar">
         <button
           type="button"
           className="btn primary"
-          onClick={() => saveDraft({ version: 1, lines: [...draft.lines, blankLine()] })}
+          onClick={() => saveDraft({ version: 1, review: draft.review, lines: [...draft.lines, blankLine()] })}
           disabled={draft.lines.length >= 12}
         >
           Add a workload
@@ -161,8 +185,8 @@ export default function WorkloadEditor() {
                 </legend>
 
                 <div className="grid">
-                  <label className="span-2">
-                    Name this job
+                  <label className={guessed(line, "label") ? "span-2 guessed" : "span-2"}>
+                    Name this job {guessed(line, "label") ? <em>guessed</em> : null}
                     <input
                       value={line.label}
                       onChange={(event) => updateLine(line.id, { label: event.target.value })}
@@ -171,8 +195,8 @@ export default function WorkloadEditor() {
                     />
                   </label>
 
-                  <label className="span-2">
-                    Model you pay for now
+                  <label className={guessed(line, "modelId") ? "span-2 guessed" : "span-2"}>
+                    Model you pay for now {guessed(line, "modelId") ? <em>guessed</em> : null}
                     <select
                       value={line.modelId}
                       onChange={(event) => updateLine(line.id, { modelId: event.target.value })}
@@ -191,24 +215,24 @@ export default function WorkloadEditor() {
                     </select>
                   </label>
 
-                  <label>
-                    Requests / month
+                  <label className={guessed(line, "requestsPerMonth") ? "guessed" : undefined}>
+                    Requests / month {guessed(line, "requestsPerMonth") ? <em>guessed</em> : null}
                     <input
                       inputMode="numeric"
                       value={line.requestsPerMonth}
                       onChange={(event) => updateLine(line.id, { requestsPerMonth: event.target.value })}
                     />
                   </label>
-                  <label>
-                    Avg input tokens
+                  <label className={guessed(line, "avgInputTokens") ? "guessed" : undefined}>
+                    Avg input tokens {guessed(line, "avgInputTokens") ? <em>guessed</em> : null}
                     <input
                       inputMode="numeric"
                       value={line.avgInputTokens}
                       onChange={(event) => updateLine(line.id, { avgInputTokens: event.target.value })}
                     />
                   </label>
-                  <label>
-                    Avg output tokens
+                  <label className={guessed(line, "avgOutputTokens") ? "guessed" : undefined}>
+                    Avg output tokens {guessed(line, "avgOutputTokens") ? <em>guessed</em> : null}
                     <input
                       inputMode="numeric"
                       value={line.avgOutputTokens}
@@ -216,8 +240,8 @@ export default function WorkloadEditor() {
                     />
                   </label>
 
-                  <label>
-                    Task
+                  <label className={guessed(line, "task") ? "guessed" : undefined}>
+                    Task {guessed(line, "task") ? <em>guessed</em> : null}
                     <select
                       value={line.task}
                       onChange={(event) => updateLine(line.id, { task: event.target.value })}
@@ -229,8 +253,8 @@ export default function WorkloadEditor() {
                       ))}
                     </select>
                   </label>
-                  <label className="span-2">
-                    Quality you can live with
+                  <label className={guessed(line, "quality") ? "span-2 guessed" : "span-2"}>
+                    Quality you can live with {guessed(line, "quality") ? <em>guessed</em> : null}
                     <select
                       value={line.quality}
                       onChange={(event) => updateLine(line.id, { quality: event.target.value })}
@@ -243,8 +267,8 @@ export default function WorkloadEditor() {
                     </select>
                   </label>
 
-                  <label>
-                    Repeated prefix, %
+                  <label className={guessed(line, "prefixPercent") ? "guessed" : undefined}>
+                    Repeated prefix, % {guessed(line, "prefixPercent") ? <em>guessed</em> : null}
                     <input
                       inputMode="decimal"
                       value={line.prefixPercent}
@@ -253,8 +277,8 @@ export default function WorkloadEditor() {
                     />
                     <small id={`prefix-hint-${line.id}`}>System prompt and shared context.</small>
                   </label>
-                  <label>
-                    Can wait up to 24h, %
+                  <label className={guessed(line, "batchPercent") ? "guessed" : undefined}>
+                    Can wait up to 24h, % {guessed(line, "batchPercent") ? <em>guessed</em> : null}
                     <input
                       inputMode="decimal"
                       value={line.batchPercent}
@@ -319,6 +343,18 @@ export default function WorkloadEditor() {
           );
         })}
       </ol>
+
+      {!draft.review && shownQuote?.pricedCount === shownQuote?.lineCount && shownQuote?.lineCount > 0 ? (
+        <p className="report-link">
+          <Link className="btn primary" href={`/r/${encodeReport(draft.lines)}`}>
+            Open the shareable report
+          </Link>
+        </p>
+      ) : null}
     </section>
   );
+}
+
+function guessed(line, field) {
+  return Array.isArray(line.inferred) && line.inferred.includes(field);
 }

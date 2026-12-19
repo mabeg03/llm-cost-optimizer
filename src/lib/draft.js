@@ -134,7 +134,12 @@ export function parseDraft(raw) {
     if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.lines) || parsed.lines.length === 0) {
       return null;
     }
-    return { version: 1, lines: parsed.lines, savedAt: parsed.savedAt };
+    return {
+      version: 1,
+      lines: parsed.lines,
+      savedAt: parsed.savedAt,
+      review: parsed.review === true,
+    };
   } catch {
     return null;
   }
@@ -186,6 +191,7 @@ export function saveDraft(draft) {
   const payload = {
     version: 1,
     savedAt: new Date().toISOString(),
+    review: draft.review === true,
     lines: draft.lines,
   };
   localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));

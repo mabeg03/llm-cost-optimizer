@@ -1,3 +1,4 @@
+import IntakePanel from "../components/IntakePanel.js";
 import WorkloadEditor from "../components/WorkloadEditor.js";
 
 export default function HomePage() {
@@ -19,14 +20,14 @@ export default function HomePage() {
             committed-use assumption, taken off whatever is left.
           </p>
         </section>
+        <IntakePanel />
         <WorkloadEditor />
       </main>
 
       <footer>
         <p>
-          No account on this page. Email comes later, and only after a savings report exists.
-          Plain-English intake (the LLM step) is not wired up yet. The numbers under each row
-          are deterministic. A model did not invent them.
+          No account on this page. A model is used only to turn a sentence into rows. The bill
+          itself is ordinary arithmetic. The share link carries the workload, not an email.
         </p>
       </footer>
     </>
